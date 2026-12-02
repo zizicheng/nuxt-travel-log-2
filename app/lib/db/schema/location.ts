@@ -3,7 +3,7 @@ import type { z } from "zod";
 import { int, real, snakeCase, text, unique } from "drizzle-orm/sqlite-core";
 import { createInsertSchema } from "drizzle-orm/zod";
 
-import { DescriptionSchema, LatSchema, LongSchema, NameSchema } from "~/lib/zod-schema";
+import { DescriptionSchema, LatSchema, LongSchema, NameSchema } from "~/lib/zod-schemas";
 
 import type { SelectLocationLog } from "./location-log";
 
@@ -18,7 +18,7 @@ export const location = snakeCase.table(
     description: text(),
     lat: real().notNull(),
     long: real().notNull(),
-    userId: int().notNull().references(() => user.id),
+    userId: int().notNull().references(() => user.id, { onDelete: "cascade" }),
     createdAt: int().notNull().$default(() => Date.now()),
     updatedAt: int().notNull().$default(() => Date.now()).$onUpdate(() => Date.now()),
   },

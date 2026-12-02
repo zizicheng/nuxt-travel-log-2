@@ -11,6 +11,13 @@ export async function findLocationLog(
 ) {
   const foundLog = await db.query.locationLog.findFirst({
     where: { id, userId },
+    with: {
+      images: {
+        orderBy(fields, operators) {
+          return operators.desc(fields.createdAt);
+        },
+      },
+    },
   });
 
   return foundLog;

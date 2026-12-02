@@ -3,7 +3,9 @@ import type z from "zod";
 import { int, real, snakeCase, text } from "drizzle-orm/sqlite-core";
 import { createInsertSchema } from "drizzle-orm/zod";
 
-import { DescriptionSchema, LatSchema, LongSchema, NameSchema } from "~/lib/zod-schema";
+import { DateSchema, DescriptionSchema, LatSchema, LongSchema, NameSchema } from "~/lib/zod-schemas";
+
+import type { SelectLocationLogImage } from "./location-log-image";
 
 import { user } from "./auth";
 import { location } from "./location";
@@ -16,8 +18,8 @@ export const locationLog = snakeCase.table("locationLog", {
   endedAt: int().notNull(),
   lat: real().notNull(),
   long: real().notNull(),
-  locationId: int().notNull().references(() => location.id),
-  userId: int().notNull().references(() => user.id),
+  locationId: int().notNull().references(() => location.id, { onDelete: "cascade" }),
+  userId: int().notNull().references(() => user.id, { onDelete: "cascade" }),
   createdAt: int().notNull().$default(() => Date.now()),
   updatedAt: int().notNull().$default(() => Date.now()).$onUpdate(() => Date.now()),
 });
@@ -27,6 +29,8 @@ export const InsertLocationLog = createInsertSchema(locationLog, {
   description: DescriptionSchema,
   lat: LatSchema,
   long: LongSchema,
+  startedAt: DateSchema,
+  endedAt: DateSchema,
 }).omit({
   id: true,
   userId: true,
@@ -50,3 +54,6 @@ export const InsertLocationLog = createInsertSchema(locationLog, {
 
 export type InsertLocationLog = z.infer<typeof InsertLocationLog>;
 export type SelectLocationLog = typeof locationLog.$inferSelect;
+export type SelectLocationLogWithImages = SelectLocationLog & {
+  images: SelectLocationLogImage[];
+};
