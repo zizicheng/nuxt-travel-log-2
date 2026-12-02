@@ -14,6 +14,11 @@ export default defineNuxtConfig({
   },
   vite: {
     plugins: [tailwindcss()],
+    server: {
+      watch: {
+        ignored: ["./docker-data/*"],
+      },
+    },
   },
   modules: [
     "@nuxt/eslint",
@@ -23,9 +28,14 @@ export default defineNuxtConfig({
     "nuxt-csurf",
   ],
   runtimeConfig: {
-    nodeEnv: "",
-    tursoDatabaseUrl: "",
-    tursoAuthToken: "",
+    s3Endpoint: "",
+    s3AccessKey: "",
+    s3AccessSecret: "",
+    s3Region: "",
+    s3Bucket: "",
+    public: {
+      s3BucketUrl: "",
+    },
   },
   eslint: {
     config: {

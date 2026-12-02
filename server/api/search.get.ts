@@ -9,7 +9,7 @@ import defineAuthenticatedEventHandler from "./../utils/define-authenticated-eve
 import sendZodError from "./../utils/send-zod-error";
 
 // eslint-disable-next-line node/no-process-env
-const proxyAgent = process.env.NUXT_NODE_ENV === "development"
+const proxyAgent = process.env.NODE_ENV === "development"
   ? new ProxyAgent("http://127.0.0.1:1080")
   : undefined;
 
