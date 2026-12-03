@@ -5,9 +5,9 @@ import { relations } from "./relations";
 const db = drizzle({
   connection: {
     // eslint-disable-next-line node/no-process-env
-    url: process.env.NUXT_TURSO_DATABASE_URL!,
+    url: process.env.TURSO_DATABASE_URL!,
     // eslint-disable-next-line node/no-process-env
-    authToken: process.env.NODE_ENV === "development" ? undefined : process.env.NUXT_TURSO_AUTH_TOKEN!,
+    authToken: process.env.NODE_ENV === "development" ? undefined : process.env.TURSO_AUTH_TOKEN!,
   },
   relations,
 });
