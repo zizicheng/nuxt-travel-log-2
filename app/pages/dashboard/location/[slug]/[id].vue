@@ -43,8 +43,11 @@ function openDialog() {
   (document.activeElement as HTMLAnchorElement).blur();
 }
 
-onMounted(() => {
-  locationStore.refreshCurrentLocation();
+onMounted(async () => {
+  if (route.params.slug && route.params.id) {
+    await nextTick();
+    locationStore.refreshCurrentLocationLog();
+  }
 });
 
 onBeforeRouteUpdate((to) => {
