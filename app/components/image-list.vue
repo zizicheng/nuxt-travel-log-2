@@ -16,6 +16,7 @@ const config = useRuntimeConfig();
     >
       <div class="card-body size-full">
         <img class="size-full object-contain" :src="`${config.public.s3BucketUrl}/${image.key}`">
+        <slot :image="image" />
       </div>
     </div>
   </div>
